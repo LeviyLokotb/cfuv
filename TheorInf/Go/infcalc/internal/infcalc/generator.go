@@ -2,6 +2,9 @@ package infcalc
 
 import "math/rand/v2"
 
+// Представление бита бинарных данных
+type Bit uint8
+
 /*
 P(X). Заполняет массив случайными вероятностями появления
 сообщений на входе информационного устройства,
@@ -124,4 +127,12 @@ func NewDurations(n int) []float64 {
 		}
 	}
 	return durations
+}
+
+func NewBinaryMessage(k int) []Bit {
+	A := make([]Bit, k)
+	for i := range A {
+		A[i] = Bit(rand.IntN(2))
+	}
+	return A
 }

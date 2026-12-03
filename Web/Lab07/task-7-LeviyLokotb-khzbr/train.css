@@ -1,0 +1,82 @@
+:root {
+    --train-duration: 20s;
+    --wheel-duration: 1s;
+    /*
+    --path-len: calc(100vw + 44rem);
+    --circle-len: calc(25.5px * 3.14);
+    --wheel-turns: calc(var(--path-len) / var(--circle-len));
+    --wheel-duration: calc(var(--train-duration) / var(--wheel-turns));
+    */
+}
+
+@keyframes train {
+    from {
+        transform: translateX(100vw);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.train {
+    left: 0; /* чтобы уезжал ровно за край при -100% */
+    animation: train var(--train-duration) linear -8s infinite;
+}
+
+
+@keyframes wheels {
+    from {
+        transform: rotate(0)
+                   rotate(var(--ang));
+    }
+    to {
+        transform: rotate(1turn)
+                   rotate(var(--ang));
+    }
+}
+.wheel {
+    --ang: 0deg;
+    animation: wheels var(--wheel-duration) linear infinite reverse;
+}
+
+.wheel-joint {
+    /*
+    поворачиваем в обратную сторону с той же скоростью
+    деталь остаётся "прикреплена" к тем же точкам и движется с колесом, 
+    но держится горизонтально
+    */
+    --ang: 0deg;
+    animation: wheels var(--wheel-duration) linear infinite;
+}
+
+.wheel-joint-2 {
+    --ang: -15deg;
+}
+
+
+@keyframes smoke {
+    from {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    to {
+        transform: translate(100px, -100px)
+                   scale(5);
+        opacity: 0;
+    }
+}
+
+.smoke {
+    opacity: 0;
+    /* ease-out -- замедление в конце */
+    animation: smoke 2s ease-out infinite;
+}
+.smoke-2 {
+    animation-delay: .5s;
+}
+.smoke-3 {
+    animation-delay: 1s;
+}
+.smoke-4 {
+    animation-delay: 1.5s;
+}

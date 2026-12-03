@@ -1,0 +1,75 @@
+:root {
+    --cloud1-duration: 10s;
+    --cloud1-size: 0.8;
+    --cloud1-flip: 1;
+    --cloud1-top: 30%;
+    --cloud1-delay: -5s; 
+    /*
+        отрицательная задержка начинает анимацию с указанного места сразу 
+        здесь: 10s анимация, задержка -5s означает начало с временной точки 10-5=5s
+        delay: 5s заставил бы облако висеть на своём месте до начала анимации
+    */
+
+    --cloud2-duration: 15s;
+    --cloud2-size: 0.55;
+    --cloud2-flip: -1;
+    --cloud2-top: 25%;
+    --cloud2-delay: -9s;
+
+    --cloud3-duration: 15s;
+    --cloud3-size: 0.65;
+    --cloud3-flip: 1;
+    --cloud3-top: 15%;
+    --cloud3-delay: -4s;
+
+    --cloud4-duration: 20s;
+    --cloud4-size: 0.4;
+    --cloud4-flip: -1;
+    --cloud4-top: 5%;
+    --cloud4-delay: -14s;
+}
+
+/* 
+Все значения подставляются из переменных в правиле
+Так чище чем плодить одинаковые keyframes
+*/
+@keyframes clouds {
+    from {
+        transform: translateX(-100%)
+                   scale(var(--cloud-size))
+                   scaleX(var(--cloud-flip));
+    }
+    to {
+        transform: translateX(100vw)
+                   scale(var(--cloud-size))
+                   scaleX(var(--cloud-flip));
+    }
+}
+
+.cloud:nth-child(1) {
+    top: var(--cloud1-top);
+    --cloud-size:   var(--cloud1-size);
+    --cloud-flip:   var(--cloud1-flip);
+    animation: clouds var(--cloud1-duration) linear var(--cloud1-delay) infinite both;
+}
+
+.cloud:nth-child(2) {
+    top: var(--cloud2-top);
+    --cloud-size:   var(--cloud2-size);
+    --cloud-flip:   var(--cloud2-flip);
+    animation: clouds var(--cloud2-duration) linear var(--cloud2-delay) infinite both;
+}
+
+.cloud:nth-child(3) {
+    top: var(--cloud3-top);
+    --cloud-size:   var(--cloud3-size);
+    --cloud-flip:   var(--cloud3-flip);
+    animation: clouds var(--cloud3-duration) linear var(--cloud3-delay) infinite both;
+}
+
+.cloud:nth-child(4) {
+    top: var(--cloud4-top);
+    --cloud-size:   var(--cloud4-size);
+    --cloud-flip:   var(--cloud4-flip);
+    animation: clouds var(--cloud4-duration) linear var(--cloud4-delay) infinite both;
+}

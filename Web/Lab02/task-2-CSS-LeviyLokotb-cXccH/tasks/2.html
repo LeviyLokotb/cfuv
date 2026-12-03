@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS Селекторс 2000</title>
+
+        <link rel="stylesheet" type="text/css" href="../global.css">
+    </head>
+    <body>
+        <h1 class="global-heading">&nbsp;</h1>
+        <p>Решите задачу, используя <code>background: &lt;color&gt;</code> и <code>border: 2px solid #000</code></p>
+
+        <main class="global-results">
+            <style>
+                /* your styles here */
+                div.c1 {
+                    background: var(--color-pink);
+                    border: 2px solid #000;
+                }
+                div.c2{
+                    background: var(--color-bus-yellow);
+                }
+                div.c1.c2 {
+                    background: var(--color-blue);
+                }
+            </style>
+
+            <section class="global-result">
+                <article class="global-scope">
+                    <div class="c1 c2"></div>
+                    <div class="c1"></div>
+                    <div class="c2"></div>
+                    <div class="c1"></div>
+                </article>
+            </section>
+
+            <section class="global-result">
+                <img class="global-goal">
+            </section>
+        </main>
+
+        <nav class="global-nav">
+            <a class="global-prev">Предыдущее</a>
+            <a class="global-next">Следующее</a>
+        </nav>
+
+        <script src="../global.js"></script>
+    </body>
+</html>

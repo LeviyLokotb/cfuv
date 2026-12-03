@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS Селекторс 2000</title>
+
+        <link rel="stylesheet" type="text/css" href="../global.css">
+    </head>
+    <body>
+        <h1 class="global-heading">&nbsp;</h1>
+        <p>Решите задачу, используя <code>background: &lt;color&gt;</code></p>
+
+        <main class="global-results">
+            <style>
+                /* your styles here */
+                .global-scope>div{
+                    background: var(--color-bus-yellow);
+                }
+                .global-scope>div>div{
+                    background: white;
+                }
+                .global-scope>div:nth-child(1)>div:nth-child(4){
+                    background: var(--color-green);
+                }
+                .global-scope>div:nth-child(2)>div:nth-child(2n){
+                    background: var(--color-pink);
+                }
+                .global-scope>div:nth-child(3)>div:nth-child(2n+1){
+                    background: var(--color-blue);
+                }
+                .global-scope>div:nth-child(4)>div:nth-child(1){
+                    background: var(--color-neon-yellow);
+                }
+            </style>
+
+            <section class="global-result">
+                <article class="global-scope">
+                    <div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="global-result">
+                <img class="global-goal">
+            </section>
+        </main>
+
+        <nav class="global-nav">
+            <a class="global-prev">Предыдущее</a>
+            <a class="global-next">Следующее</a>
+        </nav>
+
+        <script src="../global.js"></script>
+    </body>
+</html>

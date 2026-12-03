@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина интернет-магазина</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Каталог -->
+    <div class="column catalog">
+        <h2>Каталог товаров</h2>
+        <div class="filter float">
+            <input type="text" id="filter-input" placeholder="Поиск по названию...">
+            <button id="filter-clear" title="Очистить фильтр">✕</button>
+        </div>
+        <div id="catalog-list" class="card-list">
+            <div class="catalog-card card">
+                <h3 class="card-title">Title</h3>
+                <p>Price: <span class="card-price">300$</span></p>
+                <p>article: <span class="card-article">-1</span></p>
+                <button class="card-button add" title="Добавить товар">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Корзина -->
+    <div class="column cart">
+        <h2>Корзина</h2>
+        <div id="cart-list" class="card-list">
+            <div class="cart-card card">
+                <h3 class="card-title">Title</h3>
+                <p>Price: <span class="card-price">300$</span></p>
+                <p>Quantity: <span class="card-quantity">-1</span></p>
+                <p>article: <span class="card-article">-1</span></p>
+                <div class="card-buttons">
+                    <button class="card-button clear" title="Убрать из корзины">Убрать</button>
+                    <button class="card-button decrease" title="Меньше">-</button>
+                    <button class="card-button increase" title="Ещё">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer float">
+            <div class="cart-total">Итого: <span id="cart-total">0</span> ₽</div>
+            <div class="cart-actions">
+                <button id="cart-clear">Очистить корзину</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- История действий -->
+<div class="history float">
+    <h2>История действий (последние 5)</h2>
+    <ul class="history-list" id="history-list"></ul>
+</div>
+
+<script src="history.js"></script>
+<script src="search.js"></script>
+<script src="cart.js"></script>
+<script src="products.js"></script>
+</body>
+</html>

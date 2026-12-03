@@ -1,0 +1,228 @@
+:root {
+    /* примерно цветовая тема kanagawa */
+    --background:#e5ddb0;
+    --main: #f2ecbc;
+    --cards: #f7f1d0;
+    --rating: #f7f1d0;
+    --card: #fff9e3;
+    --nav: #f7f1d0;
+    --rating-wrap: #f2ecbc;
+
+    --text: #545464;
+
+    --gap: 10px;
+    --card-h: 300px;
+
+    --label-bg: #f7f1d0;
+    --label-border: #d8d0a8;
+    --label-checked-bg: #e5ddb0;
+    --label-checked-text: #597b75;
+    --rating-title: #597b75;
+
+    --rating-good: #6a9589;
+    --rating-medium: #c0a36e;
+    --rating-bad: #e46876;
+    --rating-end: #f2ecbc;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    margin: 0;
+    padding: 20px 0 0;
+    font-family: sans-serif;
+}
+
+.invisible {
+    display: none;
+}
+
+/* Main */
+main {
+    background: var(--main);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    padding: var(--gap);
+}
+
+/* Nav */
+.categories {
+    background: var(--nav);
+    flex-grow: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.categories:has(input[id^="cat-"]:checked) + .cards .card {
+    opacity: 0.3;
+    pointer-events: none;
+}
+.categories:has(#cat-amph:checked) + .cards .card[category="amphibian"],
+.categories:has(#cat-milk:checked) + .cards .card[category="mammal"],
+.categories:has(#cat-bird:checked) + .cards .card[category="bird"],
+.categories:has(#cat-rept:checked) + .cards .card[category="reptilian"],
+.categories:has(#cat-fish:checked) + .cards .card[category="fish"]
+{
+    opacity: 1;
+    pointer-events: all;
+}
+
+.categories label {
+    background: var(--label-bg);
+    padding: 5px;
+    border-bottom: 2px solid var(--label-border);
+    font-weight: bold;
+}
+.categories input:checked + label{
+    background: var(--label-checked-bg);
+    color: var(--label-checked-text);
+}
+
+
+/* Cards */
+.cards {
+    background: var(--cards);
+    flex-grow: 5; /* растягивается сильнее */
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.card {
+    background: var(--card);
+    height: var(--card-h);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.card:is(
+    :nth-child(8n+1),:nth-child(8n+3),
+    :nth-child(8n+4),:nth-child(8n+5),
+    :nth-child(8n+7)
+){
+    /* Обычные карточки */
+    --small-gap: calc(2*var(--gap)/3);
+    flex-basis: calc(100% / 3 - var(--small-gap));
+}
+.card:is(
+    :nth-child(8n+2),
+    :nth-child(8n+6)
+){
+    /* Двойные карточки */
+    --middle-gap: calc(var(--gap)/3);
+    flex-basis: calc(100% / 3 * 2 - var(--middle-gap));
+}
+.card:nth-child(8n+8) {
+    /* Тройные карточки */
+    flex-basis: calc(100%);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card .description {
+    display: none;
+    position: absolute;
+    top: var(--gap);
+    left: var(--gap);
+    background: var(--card);
+    padding: var(--gap);
+    z-index: 1;
+}
+.card:hover .description {
+    display: block;
+}
+
+
+
+/* Рейтинг */
+.rating-wrap {
+    background: var(--rating-wrap);
+    flex-grow: 1;
+
+    /* Можно было оставить внутренность блочной, но прикола ради */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.rating {
+    background: var(--rating);
+
+    padding: 10px;
+}
+
+.rating h1 {
+    color: var(--rating-title);
+}
+
+.bars {
+    display: flex;
+    flex-direction: column;
+}
+.bars > div > span {
+    font-weight: bold;
+}
+
+.progress-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#rating-switch:checked + .bars > [category="reptilian"]{
+    order: 0;
+}
+#rating-switch:checked + .bars > [category="mammal"]{
+    order: 1;
+}
+#rating-switch:checked + .bars > [category="amphibian"]{
+    order: 2;
+}
+#rating-switch:checked + .bars > [category="fish"]{
+    order: 3;
+}
+#rating-switch:checked + .bars > [category="bird"]{
+    order: 4;
+}
+
+.progress-wrap meter {
+    appearance: none;
+    background: transparent;
+    border: none;
+
+    width: 80%;
+    height: 35px;
+}
+/* Пустая часть */
+.progress-wrap meter::-webkit-meter-bar {
+    background: transparent;
+    border: none;
+}
+/* Заполненная часть */
+.progress-wrap meter::-webkit-meter-optimum-value {
+    background: linear-gradient(90deg, var(--rating-good), var(--rating-end));
+}
+.progress-wrap meter::-webkit-meter-suboptimum-value {
+    background: linear-gradient(90deg, var(--rating-medium), var(--rating-end));
+}
+.progress-wrap meter::-webkit-meter-even-less-good-value {
+    background: linear-gradient(90deg, var(--rating-bad), var(--rating-end));
+}
+/* Подвал */
+footer {
+    background: var(--background);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 var(--gap);
+    padding: 0 10px;
+}

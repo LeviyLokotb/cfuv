@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Задание 6</title>
+        <link rel="stylesheet" href="./index.css">
+    </head>
+    <body>
+        <main>
+            <!-- Меню  скатегориями -->
+            <div class="categories">
+                <input type="checkbox" class="invisible" id="cat-amph">
+                <label class="category" for="cat-amph">Амфибии</label>
+                <input type="checkbox" class="invisible" id="cat-milk">
+                <label class="category" for="cat-milk">Млекопитающие</label>
+                <input type="checkbox" class="invisible" id="cat-bird">
+                <label class="category" for="cat-bird">Птицы</label>
+                <input type="checkbox" class="invisible" id="cat-rept">
+                <label class="category" for="cat-rept">Рептилии</label>
+                <input type="checkbox" class="invisible" id="cat-fish">
+                <label class="category" for="cat-fish">Рыбы</label>
+            </div>
+            <!-- Карточки -->
+            <div class="cards">
+                <div class="card" category="mammal">
+                    <img src="./assets/img/1.webp" alt="Ушастый ёж">
+                    <div class="description">Ушастый ёж</div>
+                </div>
+                <div class="card" category="bird">
+                    <img src="./assets/img/2.webp" alt="Чёрный аист">
+                    <div class="description">Чёрный аист</div>
+                </div>
+                <div class="card" category="amphibian">
+                    <img src="./assets/img/3.webp" alt="Сибирская лягушка">
+                    <div class="description">Сибирская лягушка</div>
+                </div>
+                <div class="card" category="reptilian">
+                    <img src="./assets/img/4.webp" alt="Прыткая ящерица">
+                    <div class="description">Прыткая ящерица</div>
+                </div>
+                <div class="card" category="fish">
+                    <img src="./assets/img/5.webp" alt="Судак обыкновенный">
+                    <div class="description">Судак обыкновенный</div>
+                </div>
+                <div class="card" category="mammal">
+                    <img src="./assets/img/6.webp" alt="Морской котик">
+                    <div class="description">Морской котик</div>
+                </div>
+                <div class="card" category="bird">
+                    <img src="./assets/img/7.webp" alt="Деревенская ласточка">
+                    <div class="description">Деревенская ласточка</div>
+                </div>
+                <div class="card" category="amphibian">
+                    <img src="./assets/img/8.webp" alt="Монгольская жаба">
+                    <div class="description">Монгольская жаба</div>
+                </div>
+                <div class="card" category="reptilian">
+                    <img src="./assets/img/11.webp" alt="Степная агама">
+                    <div class="description">Степная агама</div>
+                </div>
+                <div class="card" category="fish">
+                    <img src="./assets/img/12.webp" alt="Щука">
+                    <div class="description">Щука</div>
+                </div>
+                <div class="card" category="mammal">
+                    <img src="./assets/img/13.webp" alt="Лесная мышь">
+                    <div class="description">Лесная мышь</div>
+                </div>
+                <div class="card" category="bird">
+                    <img src="./assets/img/14.webp" alt="Обыкновенная кукушка">
+                    <div class="description">Обыкновенная кукушка</div>
+                </div>
+                <div class="card" category="amphibian">
+                    <img src="./assets/img/15.webp" alt="Сибирский углозуб">
+                    <div class="description">Сибирский углозуб</div>
+                </div>
+                <div class="card" category="mammal">
+                    <img src="./assets/img/16.webp" alt="Обыкновенная белка">
+                    <div class="description">Обыкновенная белка</div>
+                </div>
+                <div class="card" category="fish">
+                    <img src="./assets/img/17.webp" alt="Стерлядь">
+                    <div class="description">Стерлядь</div>
+                </div>
+                <div class="card" category="reptilian">
+                    <img src="./assets/img/18.webp" alt="Обыкновенный уж">
+                    <div class="description">Обыкновенный уж</div>
+                </div>
+            </div>
+            <!-- Рейтинг -->
+            <div class="rating-wrap">
+                <div class="rating">
+                    <h1>Рейтинг</h1>
+                    <label for="rating-switch">По убыванию рейтинга</label>
+                    <input type="checkbox" id="rating-switch">
+                    <div class="bars">
+                        <div category="amphibian">
+                            <span>Амфибии</span>
+                            <div class="progress-wrap">
+                                <meter value="7" min="0" max="10" low="5" high="8" optimum="9"></meter>
+                                <span>7</span>
+                            </div>
+                        </div>
+                        <div category="mammal">
+                            <span>Млекопитающие</span>
+                            <div class="progress-wrap">
+                                <meter value="8" min="0" max="10" low="5" high="8" optimum="9"></meter>
+                                <span>8</span>
+                            </div>
+                        </div>
+                        <div category="bird">
+                            <span>Птицы</span>
+                            <div class="progress-wrap">
+                                <meter value="4" min="0" max="10" low="5" high="8" optimum="9"></meter>
+                                <span>4</span>
+                            </div>
+                        </div>
+                        <div category="reptilian">
+                            <span>Рептилии</span>
+                            <div class="progress-wrap">
+                                <meter value="10" min="0" max="10" low="5" high="8" optimum="9"></meter>
+                                <span>10</span>
+                            </div>
+                        </div>
+                        <div category="fish">
+                            <span>Рыбы</span>
+                            <div class="progress-wrap">
+                                <meter value="6" min="0" max="10" low="5" high="8" optimum="9"></meter>
+                                <span>6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>© ООО Фотожаба, 2026</p>
+            <em>Наш адрес: ул. Александра Невского, д.27</em>
+        </footer>
+    </body>
+</html>

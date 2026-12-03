@@ -1,0 +1,195 @@
+body {
+    font-size: 0;
+    margin: 0;
+    padding: 0;
+    background: white;
+}
+
+.main {
+    position: relative;
+}
+
+/* Функциональность переключателей карточек */
+.main:has(#p1:checked) .card:not(.p1),
+.main:has(#p2:checked) .card:not(.p2),
+.main:has(#p3:checked) .card:not(.p3) {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Стрелочки */
+.arrows {
+    position: absolute;
+    top: 50%;
+}
+.arrows.l {
+    left: 5%;
+}
+.arrows.r {
+    right: 5%;
+}
+
+.arrow {
+    display: inline-block;
+    cursor: pointer;
+}
+.arrow.l::before {
+    font-size: 20px;
+    font-family: sans-serif;
+    content: '<';
+}
+.arrow.r::after {
+    font-size: 20px;
+    font-family: sans-serif;
+    content: '>';
+}
+
+.main:has(#p1:checked) .arrow:not(.r.p2),
+.main:has(#p2:checked) .arrow:not(.l.p1):not(.r.p3),
+.main:has(#p3:checked) .arrow:not(.l.p2){
+    display: none;
+}
+
+/* Карточки с изображениями */
+.cards {
+    display: block;
+    position: relative;
+    margin: 100px auto;
+    width: 80%;
+    height: 300px;
+    text-align: center;
+}
+
+.card {
+    display: inline-block;
+    position: relative;
+    width: calc(25% - 15px);
+    height: 100%;
+    margin: 0 5px;
+    vertical-align: top;
+}
+.card-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* height: 100%; */
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    margin: 0 auto;
+    object-fit: contain;
+    /* overflow: hidden; */
+}
+.card img:hover {
+    opacity: 0.7;
+}
+.card > .modal-toggle:checked + .card-content img {
+    opacity: 1;
+}
+
+.card .description {
+    display: block;
+    visibility: hidden;
+}
+
+.card:hover {
+    z-index: 10;
+}
+.card:hover > .card-content {
+    background: white;
+    box-shadow: 1px 1px 10px gray;
+    transform: scale(1.2);
+    height: auto;
+    padding: 10px;
+}
+.card:hover img {
+    height: auto;
+}
+.card:hover .description {
+    visibility: visible;
+    font-size: 14px;
+    padding: 8px;
+    text-align: justify;
+}
+
+/* Модальное окно */
+.close {
+    font-family: sans-serif;
+    display: none;
+}
+.modal-toggle {
+    display: none;
+}
+
+.modal-toggle:checked + .card-content {
+    position: fixed;
+    background: rgba(0,0,0,0.7);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none; /* отменяем scale */
+    box-shadow: none;
+    overflow: visible;
+    padding: 0;
+    z-index: 100;
+}
+.modal-toggle:checked + .card-content .open {
+    pointer-events: none;
+}
+.modal-toggle:checked + .card-content .close {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+    color: lightgray;
+    cursor: pointer;
+    z-index: 101;
+}
+.modal-toggle:checked + .card-content img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Магия: сдвинули картинку в центр углом, и обратно по её размерам */
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+.modal-toggle:checked + .card-content .description {
+    display: none;
+}
+
+
+/* Радиокнопки для перелистывания */
+/* 
+.control {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+.pages {
+    display: inline-block;
+} 
+*/
+
+.control {
+    position: absolute;
+    display: none;
+}

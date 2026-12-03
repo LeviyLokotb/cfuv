@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задание 4</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header class="superheader">
+        <h1 class="supertitle">Маркетплейс</h1>
+        <input type="checkbox" name="display-switch" id="display-switch">
+        <label for="display-switch" class="display-label">Вид списка:</label>
+    </header>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-1.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Марс — красная планета</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Solar System Co.</span>
+                    <span> - </span>
+                    <span class="underlined">Планеты земной группы</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star1" id="s1-50" value="5.0">
+                    <label for="s1-50" class="star right"></label>
+                    <input type="radio" name="star1" id="s1-45" value="4.5" checked>
+                    <label for="s1-45" class="star left"></label>
+                    <input type="radio" name="star1" id="s1-40" value="4.0">
+                    <label for="s1-40" class="star right"></label>
+                    <input type="radio" name="star1" id="s1-35" value="3.5">
+                    <label for="s1-35" class="star left"></label>
+                    <input type="radio" name="star1" id="s1-30" value="3.0">
+                    <label for="s1-30" class="star right"></label>
+                    <input type="radio" name="star1" id="s1-25" value="2.5">
+                    <label for="s1-25" class="star left"></label>
+                    <input type="radio" name="star1" id="s1-20" value="2.0">
+                    <label for="s1-20" class="star right"></label>
+                    <input type="radio" name="star1" id="s1-15" value="1.5">
+                    <label for="s1-15" class="star left"></label>
+                    <input type="radio" name="star1" id="s1-10" value="1.0">
+                    <label for="s1-10" class="star right"></label>
+                    <input type="radio" name="star1" id="s1-05" value="0.5">
+                    <label for="s1-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$1 200 000</p>
+                    <p class="price-old">$1 500 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Четвёртая планета от Солнца и вторая по величине в Солнечной системе после Меркурия по плотности. Названа в честь древнеримского бога войны за кроваво-красный цвет, обусловленный оксидом железа на поверхности.</p>
+                    <p>Атмосфера Марса крайне разрежена и состоит преимущественно из углекислого газа. Атмосферное давление у поверхности примерно в 160 раз меньше земного, что делает невозможным существование жидкой воды в привычном виде.</p>
+                    <p>На планете находятся крупнейший вулкан Солнечной системы — Олимп высотой около 21 километра, и гигантский каньон — долина Маринер длиной более 4000 километров. Оба объекта видны даже с орбиты Земли в хороший телескоп.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-2.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Юпитер — газовый гигант с большим красным пятном</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Внешние планеты</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star2" id="s2-50" value="5.0" checked>
+                    <label for="s2-50" class="star right"></label>
+                    <input type="radio" name="star2" id="s2-45" value="4.5">
+                    <label for="s2-45" class="star left"></label>
+                    <input type="radio" name="star2" id="s2-40" value="4.0">
+                    <label for="s2-40" class="star right"></label>
+                    <input type="radio" name="star2" id="s2-35" value="3.5">
+                    <label for="s2-35" class="star left"></label>
+                    <input type="radio" name="star2" id="s2-30" value="3.0">
+                    <label for="s2-30" class="star right"></label>
+                    <input type="radio" name="star2" id="s2-25" value="2.5">
+                    <label for="s2-25" class="star left"></label>
+                    <input type="radio" name="star2" id="s2-20" value="2.0">
+                    <label for="s2-20" class="star right"></label>
+                    <input type="radio" name="star2" id="s2-15" value="1.5">
+                    <label for="s2-15" class="star left"></label>
+                    <input type="radio" name="star2" id="s2-10" value="1.0">
+                    <label for="s2-10" class="star right"></label>
+                    <input type="radio" name="star2" id="s2-05" value="0.5">
+                    <label for="s2-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$3 400 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Юпитер — крупнейшая планета Солнечной системы, масса которой в 2,5 раза превышает суммарную массу всех остальных планет вместе взятых. Он состоит преимущественно из водорода и гелия, не имея чёткой твёрдой поверхности.</p>
+                    <p>Большое красное пятно — гигантский атмосферный вихрь, наблюдаемый уже более 350 лет. Его размеры превышают диаметр Земли, а скорость ветра внутри достигает 500 километров в час. Пятно медленно уменьшается, но остаётся одним из самых узнаваемых объектов в Солнечной системе.</p>
+                    <p>У Юпитера известно более 95 спутников. Четыре крупнейших — Ио, Европа, Ганимед и Каллисто — были открыты ещё Галилео Галилеем в 1610 году. Европа считается одним из наиболее вероятных мест для поиска внеземной жизни из-за подлёдного океана.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-3.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Сатурн и его кольца</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Космические туры</span>
+                    <span> - </span>
+                    <span class="underlined">Газовые гиганты</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star3" id="s3-50" value="5.0">
+                    <label for="s3-50" class="star right"></label>
+                    <input type="radio" name="star3" id="s3-45" value="4.5">
+                    <label for="s3-45" class="star left"></label>
+                    <input type="radio" name="star3" id="s3-40" value="4.0" checked>
+                    <label for="s3-40" class="star right"></label>
+                    <input type="radio" name="star3" id="s3-35" value="3.5">
+                    <label for="s3-35" class="star left"></label>
+                    <input type="radio" name="star3" id="s3-30" value="3.0">
+                    <label for="s3-30" class="star right"></label>
+                    <input type="radio" name="star3" id="s3-25" value="2.5">
+                    <label for="s3-25" class="star left"></label>
+                    <input type="radio" name="star3" id="s3-20" value="2.0">
+                    <label for="s3-20" class="star right"></label>
+                    <input type="radio" name="star3" id="s3-15" value="1.5">
+                    <label for="s3-15" class="star left"></label>
+                    <input type="radio" name="star3" id="s3-10" value="1.0">
+                    <label for="s3-10" class="star right"></label>
+                    <input type="radio" name="star3" id="s3-05" value="0.5">
+                    <label for="s3-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$2 800 000</p>
+                    <p class="price-old">$3 100 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p class="advertisement">Осталось 2 места в экспедиции</p>
+                    <p>Сатурн знаменит своей системой колец, состоящих из миллиардов частиц льда, пыли и камня. Ширина колец достигает 300 000 километров, а толщина при этом составляет всего от 10 метров до километра.</p>
+                    <p>Планета имеет среднюю плотность меньше плотности воды — теоретически Сатурн мог бы плавать в гигантском океане. Его атмосфера состоит в основном из водорода и гелия, а скорость ветров в экваториальной зоне достигает 1800 километров в час.</p>
+                    <p>Крупнейший спутник Сатурна — Титан — второй по величине в Солнечной системе. Он обладает плотной атмосферой и озёрами из жидкого метана и этана. Это единственное, кроме Земли, небесное тело с жидкостью на поверхности.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-4.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Солнце — наша звезда</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Звёзды</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star4" id="s4-50" value="5.0">
+                    <label for="s4-50" class="star right"></label>
+                    <input type="radio" name="star4" id="s4-45" value="4.5">
+                    <label for="s4-45" class="star left"></label>
+                    <input type="radio" name="star4" id="s4-40" value="4.0">
+                    <label for="s4-40" class="star right"></label>
+                    <input type="radio" name="star4" id="s4-35" value="3.5" checked>
+                    <label for="s4-35" class="star left"></label>
+                    <input type="radio" name="star4" id="s4-30" value="3.0">
+                    <label for="s4-30" class="star right"></label>
+                    <input type="radio" name="star4" id="s4-25" value="2.5">
+                    <label for="s4-25" class="star left"></label>
+                    <input type="radio" name="star4" id="s4-20" value="2.0">
+                    <label for="s4-20" class="star right"></label>
+                    <input type="radio" name="star4" id="s4-15" value="1.5">
+                    <label for="s4-15" class="star left"></label>
+                    <input type="radio" name="star4" id="s4-10" value="1.0">
+                    <label for="s4-10" class="star right"></label>
+                    <input type="radio" name="star4" id="s4-05" value="0.5">
+                    <label for="s4-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$999 999 999</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Солнце — звезда спектрального класса G2V, расположенная в центре Солнечной системы. Её масса составляет около 99,86% всей массы системы, а возраст оценивается в 4,6 миллиарда лет.</p>
+                    <p>В ядре Солнца происходят термоядерные реакции превращения водорода в гелий. Каждую секунду около 600 миллионов тонн водорода превращаются в гелий, а выделяющаяся энергия обеспечивает жизнь на Земле.</p>
+                    <p>Температура поверхности Солнца достигает 5500 градусов Цельсия, а в ядре — около 15 миллионов градусов. Солнечный ветер и магнитное поле влияют на всю Солнечную систему, вызывая полярные сияния и магнитные бури на Земле.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-5.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Венера — утренняя звезда</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Solar System Co.</span>
+                    <span> - </span>
+                    <span class="underlined">Планеты земной группы</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star5" id="s5-50" value="5.0">
+                    <label for="s5-50" class="star right"></label>
+                    <input type="radio" name="star5" id="s5-45" value="4.5">
+                    <label for="s5-45" class="star left"></label>
+                    <input type="radio" name="star5" id="s5-40" value="4.0">
+                    <label for="s5-40" class="star right"></label>
+                    <input type="radio" name="star5" id="s5-35" value="3.5">
+                    <label for="s5-35" class="star left"></label>
+                    <input type="radio" name="star5" id="s5-30" value="3.0" checked>
+                    <label for="s5-30" class="star right"></label>
+                    <input type="radio" name="star5" id="s5-25" value="2.5">
+                    <label for="s5-25" class="star left"></label>
+                    <input type="radio" name="star5" id="s5-20" value="2.0">
+                    <label for="s5-20" class="star right"></label>
+                    <input type="radio" name="star5" id="s5-15" value="1.5">
+                    <label for="s5-15" class="star left"></label>
+                    <input type="radio" name="star5" id="s5-10" value="1.0">
+                    <label for="s5-10" class="star right"></label>
+                    <input type="radio" name="star5" id="s5-05" value="0.5">
+                    <label for="s5-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$1 100 000</p>
+                    <p class="price-old">$1 300 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Венера — вторая планета от Солнца и самая горячая в Солнечной системе. Средняя температура её поверхности составляет около 465 градусов Цельсия — этого достаточно, чтобы расплавить свинец.</p>
+                    <p>Планета окутана плотной атмосферой из углекислого газа с облаками серной кислоты. Давление у поверхности примерно в 92 раза превышает земное, что сравнимо с давлением на глубине 900 метров в океане Земли.</p>
+                    <p>Венера вращается вокруг своей оси в обратную сторону по сравнению с большинством планет. Сутки на ней длятся 243 земных дня, а год — всего 225 дней. Из-за этого Солнце на Венере встаёт на западе и садится на востоке.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-6.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Нептун — ледяной гигант</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Внешние планеты</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star6" id="s6-50" value="5.0" checked>
+                    <label for="s6-50" class="star right"></label>
+                    <input type="radio" name="star6" id="s6-45" value="4.5">
+                    <label for="s6-45" class="star left"></label>
+                    <input type="radio" name="star6" id="s6-40" value="4.0">
+                    <label for="s6-40" class="star right"></label>
+                    <input type="radio" name="star6" id="s6-35" value="3.5">
+                    <label for="s6-35" class="star left"></label>
+                    <input type="radio" name="star6" id="s6-30" value="3.0">
+                    <label for="s6-30" class="star right"></label>
+                    <input type="radio" name="star6" id="s6-25" value="2.5">
+                    <label for="s6-25" class="star left"></label>
+                    <input type="radio" name="star6" id="s6-20" value="2.0">
+                    <label for="s6-20" class="star right"></label>
+                    <input type="radio" name="star6" id="s6-15" value="1.5">
+                    <label for="s6-15" class="star left"></label>
+                    <input type="radio" name="star6" id="s6-10" value="1.0">
+                    <label for="s6-10" class="star right"></label>
+                    <input type="radio" name="star6" id="s6-05" value="0.5">
+                    <label for="s6-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$2 100 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Нептун — восьмая и самая дальняя планета от Солнца. Он был открыт в 1846 году благодаря математическим расчётам, а не наблюдениям — это первый случай предсказания планеты «на кончике пера».</p>
+                    <p>Атмосфера Нептуна состоит из водорода, гелия и метана. Именно метан придаёт планете характерный сине-голубой цвет, поглощая красную часть спектра солнечного света.</p>
+                    <p>На Нептуне дуют самые сильные ветры в Солнечной системе — их скорость достигает 2100 километров в час. Температура верхних слоёв атмосферы опускается до минус 220 градусов Цельсия.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-7.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Сириус — самая яркая звезда ночного неба</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Космические туры</span>
+                    <span> - </span>
+                    <span class="underlined">Звёзды</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star7" id="s7-50" value="5.0">
+                    <label for="s7-50" class="star right"></label>
+                    <input type="radio" name="star7" id="s7-45" value="4.5" checked>
+                    <label for="s7-45" class="star left"></label>
+                    <input type="radio" name="star7" id="s7-40" value="4.0">
+                    <label for="s7-40" class="star right"></label>
+                    <input type="radio" name="star7" id="s7-35" value="3.5">
+                    <label for="s7-35" class="star left"></label>
+                    <input type="radio" name="star7" id="s7-30" value="3.0">
+                    <label for="s7-30" class="star right"></label>
+                    <input type="radio" name="star7" id="s7-25" value="2.5">
+                    <label for="s7-25" class="star left"></label>
+                    <input type="radio" name="star7" id="s7-20" value="2.0">
+                    <label for="s7-20" class="star right"></label>
+                    <input type="radio" name="star7" id="s7-15" value="1.5">
+                    <label for="s7-15" class="star left"></label>
+                    <input type="radio" name="star7" id="s7-10" value="1.0">
+                    <label for="s7-10" class="star right"></label>
+                    <input type="radio" name="star7" id="s7-05" value="0.5">
+                    <label for="s7-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$850 000</p>
+                    <p class="price-old">$1 000 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p class="advertisement">Остался 1 билет на обзорную экскурсию</p>
+                    <p>Сириус — ярчайшая звезда ночного неба, видимая практически из любой точки Земли. Он находится на расстоянии 8,6 световых лет от Солнечной системы и входит в число ближайших звёздных соседей.</p>
+                    <p>На самом деле Сириус — двойная система. Главный компонент Сириус A в два раза массивнее Солнца и в 25 раз ярче. Его компаньон Сириус B — белый карлик размером с Землю, но с массой, сравнимой с солнечной.</p>
+                    <p>Древние египтяне связывали восход Сириуса с разливом Нила. В Древнем Риме его называли «Каникула» — отсюда произошло слово «каникулы», время летнего отдыха.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-8.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Уран — планета, лежащая на боку</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Ледяные гиганты</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star8" id="s8-50" value="5.0">
+                    <label for="s8-50" class="star right"></label>
+                    <input type="radio" name="star8" id="s8-45" value="4.5">
+                    <label for="s8-45" class="star left"></label>
+                    <input type="radio" name="star8" id="s8-40" value="4.0" checked>
+                    <label for="s8-40" class="star right"></label>
+                    <input type="radio" name="star8" id="s8-35" value="3.5">
+                    <label for="s8-35" class="star left"></label>
+                    <input type="radio" name="star8" id="s8-30" value="3.0">
+                    <label for="s8-30" class="star right"></label>
+                    <input type="radio" name="star8" id="s8-25" value="2.5">
+                    <label for="s8-25" class="star left"></label>
+                    <input type="radio" name="star8" id="s8-20" value="2.0">
+                    <label for="s8-20" class="star right"></label>
+                    <input type="radio" name="star8" id="s8-15" value="1.5">
+                    <label for="s8-15" class="star left"></label>
+                    <input type="radio" name="star8" id="s8-10" value="1.0">
+                    <label for="s8-10" class="star right"></label>
+                    <input type="radio" name="star8" id="s8-05" value="0.5">
+                    <label for="s8-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$1 900 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Уран — седьмая планета от Солнца, открытая Уильямом Гершелем в 1781 году. Это первая планета, обнаруженная с помощью телескопа, а не невооружённым глазом.</p>
+                    <p>Ось вращения Урана наклонена почти на 98 градусов — планета буквально «лежит на боку». Из-за этого полярные области по 42 года находятся то на свету, то в тени. Такое положение, вероятно, стало результатом столкновения с крупным небесным телом в прошлом.</p>
+                    <p>Атмосфера Урана состоит из водорода, гелия и метана, который придаёт планете бледно-голубой оттенок. Температура в верхних слоях опускается до минус 224 градусов Цельсия — это самая холодная атмосфера в Солнечной системе.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-9.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Полярная звезда</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Навигация</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star9" id="s9-50" value="5.0">
+                    <label for="s9-50" class="star right"></label>
+                    <input type="radio" name="star9" id="s9-45" value="4.5">
+                    <label for="s9-45" class="star left"></label>
+                    <input type="radio" name="star9" id="s9-40" value="4.0">
+                    <label for="s9-40" class="star right"></label>
+                    <input type="radio" name="star9" id="s9-35" value="3.5">
+                    <label for="s9-35" class="star left"></label>
+                    <input type="radio" name="star9" id="s9-30" value="3.0">
+                    <label for="s9-30" class="star right"></label>
+                    <input type="radio" name="star9" id="s9-25" value="2.5" checked>
+                    <label for="s9-25" class="star left"></label>
+                    <input type="radio" name="star9" id="s9-20" value="2.0">
+                    <label for="s9-20" class="star right"></label>
+                    <input type="radio" name="star9" id="s9-15" value="1.5">
+                    <label for="s9-15" class="star left"></label>
+                    <input type="radio" name="star9" id="s9-10" value="1.0">
+                    <label for="s9-10" class="star right"></label>
+                    <input type="radio" name="star9" id="s9-05" value="0.5">
+                    <label for="s9-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$500 000</p>
+                    <p class="price-old">$620 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Полярная звезда — альфа созвездия Малой Медведицы, расположенная менее чем в одном градусе от северного полюса мира. Благодаря этому она почти не двигается по небу в течение ночи и указывает направление на север.</p>
+                    <p>На протяжении веков Полярная звезда служила главным ориентиром для мореплавателей и путешественников. Высота её над горизонтом примерно равна географической широте наблюдателя, что позволяет определять местоположение без приборов.</p>
+                    <p>На самом деле Полярная — тройная звёздная система. Главный компонент — жёлтый сверхгигант в 2000 раз ярче Солнца. Из-за прецессии земной оси через несколько тысяч лет роль Полярной перейдёт к другим звёздам.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="card">
+            <div class="image-container">
+                <img class="card-image" src="./assets/img/card-10.webp" alt="">
+            </div>
+            <div>
+                <h1 class="card-title"><a href="#">Меркурий — ближайшая к Солнцу планета</a></h1>
+                <h2 class="card-subtitle">
+                    <span class="underlined">Solar System Co.</span>
+                    <span> - </span>
+                    <span class="underlined">Планеты земной группы</span>
+                </h2>
+                <form class="stars">
+                    <input type="radio" name="star10" id="s10-50" value="5.0">
+                    <label for="s10-50" class="star right"></label>
+                    <input type="radio" name="star10" id="s10-45" value="4.5" checked>
+                    <label for="s10-45" class="star left"></label>
+                    <input type="radio" name="star10" id="s10-40" value="4.0">
+                    <label for="s10-40" class="star right"></label>
+                    <input type="radio" name="star10" id="s10-35" value="3.5">
+                    <label for="s10-35" class="star left"></label>
+                    <input type="radio" name="star10" id="s10-30" value="3.0">
+                    <label for="s10-30" class="star right"></label>
+                    <input type="radio" name="star10" id="s10-25" value="2.5">
+                    <label for="s10-25" class="star left"></label>
+                    <input type="radio" name="star10" id="s10-20" value="2.0">
+                    <label for="s10-20" class="star right"></label>
+                    <input type="radio" name="star10" id="s10-15" value="1.5">
+                    <label for="s10-15" class="star left"></label>
+                    <input type="radio" name="star10" id="s10-10" value="1.0">
+                    <label for="s10-10" class="star right"></label>
+                    <input type="radio" name="star10" id="s10-05" value="0.5">
+                    <label for="s10-05" class="star left"></label>
+                </form>
+                <div class="price-block">
+                    <p class="price">$780 000</p>
+                    <p class="price-old">$950 000</p>
+                </div>
+            </div>
+            <div>
+                <article class="description">
+                    <p>Меркурий — самая маленькая и самая близкая к Солнцу планета Солнечной системы. Он лишь немногим больше Луны, а его поверхность покрыта кратерами, образовавшимися миллиарды лет назад.</p>
+                    <p>Из-за отсутствия плотной атмосферы перепады температур на Меркурии самые значительные среди всех планет: днём поверхность нагревается до 430 градусов, а ночью остывает до минус 180 градусов Цельсия.</p>
+                    <p>Год на Меркурии длится всего 88 земных суток, а вот сутки — почти 59 земных дней. Планета вращается вокруг Солнца быстрее всех остальных, но вокруг своей оси — медленнее большинства.</p>
+                </article>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

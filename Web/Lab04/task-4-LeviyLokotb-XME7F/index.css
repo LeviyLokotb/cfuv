@@ -1,0 +1,237 @@
+@font-face {
+    font-family: "Noto Color Emoji";
+    src: url("./assets/fonts/NotoColorEmoji.ttf");
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+}
+
+/*# Переменные #*/
+:root {
+    --star-empty: "🌑";
+    --star-full:  "🌕";
+    --star-width: 25px; /* вынес в переменную чтобы легко менять символ */
+
+    --header: #110d14;
+    --background: #201A24;
+    --text: #C76F7F;
+    --text-solid: #885164;
+    --accent: #EB836A;
+    --accent-warm: var(--accent);
+    --accent-cold: #82AAC3;
+}
+
+/*# Позиционирование #*/
+.superheader {
+    background: var(--header);
+    margin: 0;
+    padding: 20px;
+    padding-top: 30px;
+    display: block;
+}
+.supertitle {
+    margin: 0;
+}
+
+.image-container {
+    height: 300px;
+    display: block;
+    align-content: center;
+}
+.image-container>img {
+    margin: auto;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.cards {
+    padding: 15px;
+}
+
+.card {
+    display: inline-block;
+    vertical-align: top;
+    width: 350px;
+    padding: 5px;
+    margin: 5px;
+}
+
+/* Переключение позиционирования */
+.superheader:has(#display-switch:checked) + .cards .card {
+    width: 100%;
+    display: block;
+}
+.superheader:has(#display-switch:checked) + .cards .card>* {
+    width: calc(33.333% - 10px);
+    margin-bottom: 30px;
+    height: 100%;
+    display: inline-block;
+    vertical-align: top;
+}
+
+/*# Текст #*/
+.supertitle{
+    font: 700 60px "Times New Roman", serif;
+    color: var(--accent);
+    text-align: center;
+    text-shadow: 2px 2px 1px var(--text-solid);
+}
+.supertitle::before {
+    content: "✴ ";
+}
+.supertitle::after {
+    content: " ☄";
+}
+
+.card {
+    font: 25px "Arial", sans-serif;
+    color: var(--text);
+}
+
+.card-title {
+    font-size: 1em;
+    margin: 5px 0;
+    /* Сокрытие при выходе за границы */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Запрет переноса строк */
+    white-space: nowrap;
+}
+.card-title,
+.card-title :link{
+    color: var(--text-solid);
+}
+.card:hover .card-title,
+.card:hover .card-title :link {
+    color: var(--accent);
+}
+.card:hover .image-container>img {
+    opacity: 0.7;
+}
+
+.card-subtitle {
+    font-size: 0.45em;
+    margin: 5px 0;
+    /* Сокрытие при выходе за границы */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.card-subtitle .underlined {
+    text-decoration: underline;
+}
+
+.price {
+    font-size: 0.9em;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 5px 0;
+}
+.price-old {
+    font-size: 0.65em;
+    text-decoration: line-through;
+    color: var(--text);
+    margin: 5px 0;
+}
+
+.description {
+    font-size: 0.5em;
+    margin: 7px 0 0 0;
+    hyphens: auto;
+    /* Сокрытие при выходе за границы */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.description * {
+    margin: 4px 0 0 0;
+}
+.advertisement {
+    color: var(--accent-cold);
+}
+
+/*# Переключатель позиционирования #*/
+#display-switch {
+    width: 0;
+    height: 0;
+    margin: 0;
+    visibility: hidden;
+}
+.display-label {
+    margin: 0;
+    font: 20px "Arial", sans-serif;
+    color: var(--text);
+}
+/* По умолчанию -- карточки */
+.display-label::after {
+    cursor: pointer;
+    font-size: 30px;
+    content: " ✴";
+}
+/* При переключении -- списки */
+#display-switch:checked + .display-label::after {
+    cursor: pointer;
+    content: " ☄";
+}
+
+/*# Рейтинг (звёзды) #*/
+.stars {
+    margin: 7px 0;
+    position: relative;
+    display: inline-block;
+    direction: rtl;
+    /* убираем пробелы */
+    font-size: 0;
+}
+
+.stars input {
+    /* скрываем input */
+    width: 0;
+    height: 0;
+    margin: 0;
+    visibility: hidden;
+}
+
+.stars label {
+    /* для работы direction: rtl */
+    display: inline-block;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 0;
+}
+.stars label.left {
+    /* обрезаем левые половины, и визуально и коллизию */
+    clip-path: inset(0 49% 0 0);
+}
+.stars label.right {
+    clip-path: inset(0 0 0 49%);
+    /* margin-left: calc(-10%); */
+    margin-left: calc(-1*var(--star-width));
+}
+
+/* Без наведения */
+.stars:not(:hover) label::after {
+    /* рейтинг по умолчанию */
+    font-family: "Noto Color Emoji";
+    content: var(--star-empty);
+}
+
+.stars:not(:hover) input:checked ~ label::after {
+    /* Заполняем все звёздочки после выбранного элемента */
+    font-family: "Noto Color Emoji";
+    content: var(--star-full);
+}
+
+/* При наведении */
+.stars:hover label::after {
+    font-family: "Noto Color Emoji";
+    content: var(--star-empty);
+}
+.stars:hover label:hover::after,
+.stars:hover label:hover ~ label::after {
+    font-family: "Noto Color Emoji";
+    content: var(--star-full);
+}

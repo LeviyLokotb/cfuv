@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS Селекторс 2000</title>
+
+        <link rel="stylesheet" type="text/css" href="../global.css">
+    </head>
+    <body>
+        <h1 class="global-heading">&nbsp;</h1>
+        <p>Решите задачу, используя <code>background: &lt;color&gt;</code></p>
+
+        <main class="global-results">
+            <style>
+                /* your styles here */
+                /* Выбираем большие div с номерами 1, 5, 9 и первый div внутри */
+                .global-scope>div:nth-child(4n+1)>div:first-child {
+                    background: var(--color-pink);
+                }
+            </style>
+
+            <section class="global-result">
+                <article class="global-scope">
+                    <div>
+                        <div></div>
+                    </div>
+                    <div>
+                        <aside></aside>
+                    </div>
+                    <div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div>
+                        <aside></aside>
+                        <aside></aside>
+                    </div>
+                    <div>
+                        <div></div>
+                        <aside></aside>
+                        <aside></aside>
+                    </div>
+                    <div>
+                        <aside></aside>
+                        <aside></aside>
+                    </div>
+                    <div>
+                        <aside></aside>
+                    </div>
+                    <div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div>
+                        <div></div>
+                        <aside></aside>
+                    </div>
+                </article>
+            </section>
+
+            <section class="global-result">
+                <img class="global-goal">
+            </section>
+        </main>
+
+        <nav class="global-nav">
+            <a class="global-prev">Предыдущее</a>
+            <a class="global-next">Следующее</a>
+        </nav>
+
+        <script src="../global.js"></script>
+    </body>
+</html>

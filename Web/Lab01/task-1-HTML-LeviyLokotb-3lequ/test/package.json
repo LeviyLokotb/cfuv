@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "npm run lint && mocha ./node_modules/html-tests/task-stub/test && mocha test/*.spec.js",
+    "lint": "htmllint *.html"
+  },
+  "dependencies": {
+    "html-tests": "latest",
+    "html-validator-cli": "3.0.2",
+    "htmllint-cli-alpha": "0.0.6",
+    "mocha": "latest",
+    "should": "11.1.0"
+  },
+  "devDependencies": {
+    "stylelint": "17.15.0",
+    "stylelint-config-recommended": "18.0.0"
+  }
+}

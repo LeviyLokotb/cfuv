@@ -1,58 +1,62 @@
 ; F = {3A}/{D+3} - {D+3}/{B}
 ; Числа целые знаковые
-org 0x8000
-.model tiny
-
-; Счётчик переполнений
-cfcount_p equ 0x8100
-
-mov ax, 10
-mov dx, 27
-mov bx, 3
 ; 30/30 - 30/3 = -9 = 0xFFF7
 
-mov cx,0
+org 0x0100
+.model tiny
+.code
 
-; 3*A
-push dx  ; mul затрёт dx:ax
+start:
+    mov si, 0  ; Счётчик переполнения 
+    mov ax, 10 ; A
+    mov di, 27 ; D
+    mov bx, 3  ; B
 
-mov cx, 3
-mul cx   ; результат в dx:ax
-call cfcount
+    ; 3*A
+    mov cx, 3
+    imul cx        ; dx:ax = 3*A
+    call ofcount
 
-; / {D+3}
-mov cx,dx
-add cx,3
-call cfcount
-div cx   ; dx:ax / cx
-         ; частное в ax, остаток в dx
-call cfcount
+    ; / {D+3}
+    add di, 3      ; D = D+3
+    call ofcount
+    
+    test di,di     ; проверка деления на 0
+    jz div_by_zero
 
-; {D+3}/{B}
-pop dx   ; остаток не нужен
-push ax  ; для div нужен dx:ax
-mov ax,dx
-add ax,3
-call cfcount
-cwd      ; расширяем ax до dx:ax 
-div bx   ; частное в ax
-call cfcount
+    idiv di        ; dx:ax = dx:ax / di
+                   ; частное в ax, остаток в dx
+    push ax        ; сохраняем
 
-; () - ()
-mov cx,ax
-pop ax   ; результат операции в первой скобке
-sub ax,cx
-call cfcount
+    ; {D+3}/{B}
+    mov ax, di    ; ax = D+3
+    cwd           ; расширяем ax до dx:ax 
 
-mov cx,[cfcount_p]
+    test bx,bx    ; проверка деления на 0
+    jz div_by_zero
 
-hlt
+    idiv bx       ; частное в ax
+    call ofcount  ;
 
-; Функция отслеживания переполнения
-; Меняет регистр в стеке сразу за адресом
-cfcount:
-    jnc cfcount_ret
-    inc [cfcount_p]
+    ; () - ()
+    mov cx,ax
+    pop ax   ; результат операции в первой скобке
+    sub ax,cx
+    call ofcount
 
-    cfcount_ret:
-        ret
+    mov cx,si
+    
+    hlt
+
+; Увеличение счётчика переполнений
+ofcount:
+    jno ofcount_ret
+    inc si
+    ofcount_ret:
+    ret
+
+; Деление на 0
+div_by_zero:
+    mov ax, 0x0000
+    mov cx, 0xFFFF
+    hlt

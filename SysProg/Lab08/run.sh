@@ -1,0 +1,1 @@
+qemu-system-x86_64 -display gtk -drive format=raw,file=demo.bin,if=ide
